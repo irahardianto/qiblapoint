@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>QiblaPoint — Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070d0c;
+      --card: #0f1a18;
+      --border: #1e3530;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --gold: #e8b931;
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.25rem;
+    }
+    h1 { margin-top: 0; color: #fff; font-size: 2rem; }
+    h2 { color: var(--gold); margin-top: 1.8rem; font-size: 1.2rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--emerald);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+    code {
+      background: #0a1211;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: var(--emerald);
+      font-size: 0.9em;
+    }
+    ul { padding-left: 1.25rem; }
+    li { margin-bottom: 0.5rem; }
+    footer {
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="badge">100% OFFLINE &bull; ZERO TRACKING</div>
+    <h1>QiblaPoint Privacy Policy</h1>
+    <p class="meta">Effective Date: December 2026 &middot; Garmin Connect IQ Watch App</p>
+
+    <p>
+      <strong>QiblaPoint does not collect, share, sell, or transmit any personal data.</strong>
+      The app operates entirely offline on your Garmin watch and does not request network or internet permissions.
+    </p>
+
+    <h2>Permissions Used &amp; Why</h2>
+    <ul>
+      <li>
+        <strong>GPS Location (<code>Positioning</code>):</strong>
+        Used exclusively on your watch to calculate the great-circle Qibla bearing, distance to the Kaaba in Makkah,
+        and on-demand daily prayer times when you open the app or scroll past the Glance widget.
+        Your last valid coordinates and preferences are cached locally in private on-watch storage (<code>Application.Storage</code>)
+        so QiblaPoint starts instantaneously indoors. Coordinates never leave your watch.
+      </li>
+      <li>
+        <strong>Sensor Data (<code>Sensor</code>):</strong>
+        Used exclusively while the app is open to read the onboard magnetometer/compass heading so the pointer tracks
+        your watch orientation in real time. QiblaPoint does not read heart rate, health metrics, or external ANT+ sensors.
+      </li>
+    </ul>
+
+    <h2>What QiblaPoint Never Requests</h2>
+    <ul>
+      <li>No internet or phone network access (<code>Communications</code>)</li>
+      <li>No personal profile metrics (<code>UserProfile</code>)</li>
+      <li>No background tracking or background execution (<code>Background</code>)</li>
+      <li>No advertisements, analytics, or third-party tracking SDKs</li>
+    </ul>
+
+    <h2>Data Deletion</h2>
+    <p>
+      All cached coordinates and settings remain strictly on your Garmin watch and are permanently deleted automatically
+      when you uninstall QiblaPoint.
+    </p>
+
+    <footer>
+      Questions? Reach out via the "Contact Developer" link on the QiblaPoint Garmin Connect IQ Store listing.
+    </footer>
+  </main>
+</body>
+</html>

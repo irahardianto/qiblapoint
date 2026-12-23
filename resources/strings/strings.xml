@@ -1,0 +1,34 @@
+<strings xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://developer.garmin.com/downloads/connect-iq/resources.xsd">
+    <string id="AppName">QiblaPoint</string>
+    <string id="MenuTitle">QiblaPoint</string>
+    <string id="MenuRefreshGps">Refresh GPS</string>
+    <string id="MenuRefreshGpsSub">Re-acquire location</string>
+    <string id="MenuPrayerTimes">Prayer Times</string>
+    <string id="MenuPrayerTimesSub">Today's 5 daily times</string>
+    <string id="MenuDetails">Qibla Info</string>
+    <string id="MenuDetailsSub">Compass, GPS &amp; coords</string>
+    <string id="MenuHaptic">Vibrate on Align</string>
+    <string id="MenuHapticOn">Buzz within 3 deg</string>
+    <string id="MenuHapticOff">Visual only</string>
+    <string id="MenuPrayerScheduleTitle">Prayer Schedule</string>
+    <string id="MenuPrayerMethod">Calc Method</string>
+    <string id="MenuAsrMethod">Asr School</string>
+    <string id="AsrMenuTitle">Asr School</string>
+    <string id="MenuAsrStandard">Standard (Shafi'i)</string>
+    <string id="MenuAsrStandardSub">Shafi'i, Maliki, Hanbali (1x)</string>
+    <string id="MenuAsrHanafi">Hanafi</string>
+    <string id="MenuAsrHanafiSub">2x shadow length</string>
+    <string id="MethodMenuTitle">Calc Method</string>
+    <string id="MethodMwl">MWL</string>
+    <string id="MethodMwlSub">World League (18/17)</string>
+    <string id="MethodIsna">ISNA</string>
+    <string id="MethodIsnaSub">North America (15/15)</string>
+    <string id="MethodEgypt">Egypt</string>
+    <string id="MethodEgyptSub">Egyptian (19.5/17.5)</string>
+    <string id="MethodMakkah">Umm al-Qura</string>
+    <string id="MethodMakkahSub">Makkah (18.5/+90m)</string>
+    <string id="MethodKarachi">Karachi</string>
+    <string id="MethodKarachiSub">South Asia (18/18)</string>
+    <string id="MethodKemenag">KEMENAG / MUIS</string>
+    <string id="MethodKemenagSub">SE Asia (20/18)</string>
+</strings>

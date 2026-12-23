@@ -1,0 +1,51 @@
+name: QiblaPoint CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify-math:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Scan repository for secrets & signing keys
+        run: python3 scripts/check_secrets.py --all
+
+      - name: Verify spherical Qibla trigonometry & edge cases
+        run: python3 scripts/verify_math.py
+
+      - name: Verify manifest permissions are strictly minimal
+        run: |
+          python3 -c '
+          import xml.etree.ElementTree as ET
+          ns = {"iq": "http://www.garmin.com/xml/connectiq"}
+          root = ET.parse("manifest.xml").getroot()
+          perms = sorted(p.attrib["id"] for p in root.findall(".//iq:uses-permission", ns))
+          assert perms == ["Positioning", "Sensor"], f"Unexpected permissions: {perms}"
+          print("Verified minimal permissions:", perms)
+          '
+
+  compile-fr965:
+    runs-on: ubuntu-latest
+    needs: verify-math
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate ephemeral CI signing key
+        run: |
+          openssl genrsa -out /tmp/ci_key.pem 4096
+          openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/ci_key.pem -out /tmp/ci_key.der -nocrypt
+
+      - name: Compile for Forerunner 965 (strict type check)
+        uses: blackshadev/garmin-connectiq-build-action@9.3.0
+        with:
+          projectJungle: ./monkey.jungle
+          developerKey: /tmp/ci_key.der
+          outputPath: bin/QiblaPoint_fr965.prg
+          device: fr965
+          typeCheck: '3'

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# QiblaPoint pre-commit hook: block signing keys, .env files, tokens, and secrets.
+exec python3 scripts/check_secrets.py --staged

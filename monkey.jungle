@@ -1,0 +1,21 @@
+project.manifest = manifest.xml
+
+# Include unit tests in source path so `monkeyc -t` compiles (:test) functions cleanly,
+# while normal release/debug builds strip (:test) code automatically.
+base.sourcePath = source;tests
+base.resourcePath = resources
+
+# Fallback launcher icon sizing for legacy devices without SDK personality.mss
+fr945.personality = $(fr945.personality);resources-icons/40
+fr245.personality = $(fr245.personality);resources-icons/40
+fr245m.personality = $(fr245m.personality);resources-icons/40
+fr745.personality = $(fr745.personality);resources-icons/40
+fr645m.personality = $(fr645m.personality);resources-icons/40
+descentmk2.personality = $(descentmk2.personality);resources-icons/40
+descentmk2s.personality = $(descentmk2s.personality);resources-icons/40
+venu.personality = $(venu.personality);resources-icons/60
+d2air.personality = $(d2air.personality);resources-icons/60
+vivoactive4.personality = $(vivoactive4.personality);resources-icons/35
+vivoactive4s.personality = $(vivoactive4s.personality);resources-icons/30
+# Garmin SDK vivoactive5 personality.mss specifies 70x70 while compiler.json expects 56x56
+vivoactive5.personality = $(vivoactive5.personality);resources-icons/56

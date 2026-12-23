@@ -1,0 +1,45 @@
+# Build artifacts & compiled Garmin packages
+bin/
+*.prg
+*.prg.debug.xml
+*.iq
+*.bak
+
+# Signing keys & certificates - NEVER commit your Garmin developer key!
+developer_key
+developer_key.*
+*developer_key*
+*.der
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pkcs8
+id_rsa*
+id_ed25519*
+.garmin/
+
+# Environment & secret files
+.env
+.env.*
+!.env.example
+secrets/
+*.secret
+*.secrets
+credentials.json
+*credentials*.json
+service-account*.json
+
+# Python / Java caches
+__pycache__/
+*.py[cod]
+*.class
+
+# Temporary / OS / IDE files
+.DS_Store
+Thumbs.db
+*.log
+/tmp/
+.vscode/settings.json
