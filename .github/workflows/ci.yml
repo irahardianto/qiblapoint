@@ -38,14 +38,20 @@ jobs:
 
       - name: Generate ephemeral CI signing key
         run: |
-          openssl genrsa -out /tmp/ci_key.pem 4096
-          openssl pkcs8 -topk8 -inform PEM -outform DER -in /tmp/ci_key.pem -out /tmp/ci_key.der -nocrypt
+          mkdir -p bin
+          openssl genrsa -out bin/ci_ephemeral.pem 4096
+          openssl pkcs8 -topk8 -inform PEM -outform DER -in bin/ci_ephemeral.pem -out bin/ci_ephemeral.der -nocrypt
+          rm -f bin/ci_ephemeral.pem
 
       - name: Compile for Forerunner 965 (strict type check)
         uses: blackshadev/garmin-connectiq-build-action@9.3.0
         with:
           projectJungle: ./monkey.jungle
-          developerKey: /tmp/ci_key.der
+          developerKey: ./bin/ci_ephemeral.der
           outputPath: bin/QiblaPoint_fr965.prg
           device: fr965
           typeCheck: '3'
+
+      - name: Clean up ephemeral CI signing key
+        if: always()
+        run: rm -f bin/ci_ephemeral.der bin/ci_ephemeral.pem

@@ -155,7 +155,7 @@ Your Garmin Connect IQ **developer signing key** (`developer_key.der`) is perman
 1. **Out-of-tree key storage:** `make keygen` writes your signing key to `~/.Garmin/developer_key.der` (`chmod 600`), outside the repository.
 2. **Hardened `.gitignore`:** Blocks `*.der`, `*.pem`, `*.key`, `*.p12`, `*.pfx`, `*.jks`, `.env*`, credentials files, and signed `.iq`/`.prg` binaries.
 3. **Local pre-commit hook (`.githooks/pre-commit`):** Enabled via `make install-hooks`, running [`scripts/check_secrets.py`](scripts/check_secrets.py) against staged git blobs on every commit — blocking forbidden filenames, PEM blocks, cloud/API tokens, hardcoded credentials, and even renamed binary DER private keys.
-4. **CI secret & permission guard:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `scripts/check_secrets.py --all`, verifies minimal permissions in `manifest.xml`, and compiles with an ephemeral CI-only signing key generated in `/tmp`.
+4. **CI secret & permission guard:** [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `scripts/check_secrets.py --all`, verifies minimal permissions in `manifest.xml`, and compiles with a throwaway ephemeral signing key generated per run and removed immediately after build.
 5. **GitHub Secret Scanning & Push Protection:** Enabled on the GitHub repository to reject accidental token pushes at the remote.
 
 ---
