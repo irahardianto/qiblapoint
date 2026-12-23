@@ -5,12 +5,17 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   verify-math:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Scan repository for secrets & signing keys
         run: python3 scripts/check_secrets.py --all
@@ -34,7 +39,9 @@ jobs:
     needs: verify-math
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Generate ephemeral CI signing key
         run: |
@@ -44,7 +51,7 @@ jobs:
           rm -f bin/ci_ephemeral.pem
 
       - name: Compile for Forerunner 965 (strict type check)
-        uses: blackshadev/garmin-connectiq-build-action@9.3.0
+        uses: blackshadev/garmin-connectiq-build-action@0c36f7cb57b3d77672d922cc73df99682d6fe5d0 # 9.3.0
         with:
           projectJungle: ./monkey.jungle
           developerKey: ./bin/ci_ephemeral.der
