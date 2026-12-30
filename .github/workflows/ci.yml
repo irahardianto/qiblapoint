@@ -51,7 +51,7 @@ jobs:
           rm -f bin/ci_ephemeral.pem
 
       - name: Compile for Forerunner 965 (strict type check)
-        uses: blackshadev/garmin-connectiq-build-action@0c36f7cb57b3d77672d922cc73df99682d6fe5d0 # 9.3.0
+        uses: blackshadev/garmin-connectiq-build-action@ea712d382fcfffbc3fe95c2eb7e6f53f61308770 # 9.3.1
         with:
           projectJungle: ./monkey.jungle
           developerKey: ./bin/ci_ephemeral.der
